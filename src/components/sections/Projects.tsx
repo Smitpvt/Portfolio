@@ -12,11 +12,28 @@ export function Projects() {
         </header>
 
         <div className="sec-body">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          {/* Phones: swipeable row with snap; sm+: 2×2 grid */}
+          <div
+            role="list"
+            aria-label="Projects"
+            className="no-scrollbar -mx-[var(--pad)] flex snap-x snap-mandatory scroll-px-[var(--pad)] gap-3.5 overflow-x-auto px-[var(--pad)] pt-1 pb-3 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0"
+          >
             {projects.map((project) => (
-              <ProjectFolderCard key={project.slug} project={project} />
+              <div
+                key={project.slug}
+                role="listitem"
+                className="w-[86%] shrink-0 snap-start sm:w-auto"
+              >
+                <ProjectFolderCard project={project} />
+              </div>
             ))}
           </div>
+          <p
+            aria-hidden="true"
+            className="mt-1 font-hand text-[13px] text-[var(--muted)] sm:hidden"
+          >
+            swipe for more &rarr;
+          </p>
         </div>
       </section>
     </>

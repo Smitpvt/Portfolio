@@ -159,7 +159,7 @@ export default function RootLayout({
           <main id="top">{children}</main>
           <aside
             aria-label="SDLC cycle diagram"
-            className="flex justify-center border-t border-dashed border-[var(--line)] px-[var(--pad)] py-6 xl:hidden"
+            className="hidden justify-center border-t border-dashed border-[var(--line)] px-[var(--pad)] py-6 sm:flex xl:hidden"
           >
             <div className="w-[224px]">
               <SdlcCycleWidget />

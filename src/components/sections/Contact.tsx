@@ -144,7 +144,7 @@ export function Contact() {
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
                     href={`mailto:${SITE_CONFIG.emailPlaceholder}`}
-                    className="font-serif-editorial border-b border-[var(--line-2)] text-[24px] leading-[1.15] tracking-[-0.01em] text-[var(--fg)] transition-colors hover:border-[var(--fg)] sm:text-[28px]"
+                    className="border-b border-[var(--line-2)] text-[19px] leading-[1.25] font-medium tracking-[-0.02em] break-all text-[var(--fg)] transition-colors hover:border-[var(--fg)] sm:text-[24px]"
                   >
                     {SITE_CONFIG.emailPlaceholder}
                   </a>

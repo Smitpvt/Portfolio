@@ -168,9 +168,11 @@ export function ProfileIdentity() {
       onBlur={() => setIsPaused(false)}
       className="border-b border-dashed border-[var(--line)] pb-2.5"
     >
-      <div className="flex flex-row items-center gap-3.5 sm:gap-4">
+      {/* Mobile: photo + name side by side, badges and thought box full width below.
+          sm+: photo spans both rows, everything else stacks beside it. */}
+      <div className="grid grid-cols-[76px_minmax(0,1fr)] items-center gap-x-3.5 gap-y-2.5 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-x-4 sm:gap-y-1">
         {/* Illustrated Portrait Frame (76x92 mobile, 96x116 desktop) */}
-        <div className="shrink-0">
+        <div className="row-start-1 sm:row-span-2">
           <div className="relative h-[92px] w-[76px] overflow-hidden rounded-[9px] border border-[var(--line-2)] bg-[var(--card)] p-[3px] shadow-[0_1px_4px_rgba(0,0,0,0.04)] sm:h-[116px] sm:w-[96px]">
             <div className="relative h-full w-full overflow-hidden rounded-[6px]">
               <Image
@@ -186,15 +188,15 @@ export function ProfileIdentity() {
         </div>
 
         {/* Identity + Compact Thought Box */}
-        <div className="flex min-w-0 flex-1 flex-col justify-between gap-1">
+        <div className="contents">
           {/* Name, Cycling Designation, Location & Status */}
-          <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="col-start-2 row-start-1 flex min-w-0 flex-wrap items-start justify-between gap-2 self-center sm:self-end">
             <div className="min-w-0">
               <h2 className="font-serif-editorial text-[24px] leading-none tracking-[-0.015em] text-[var(--fg)] sm:text-[28px]">
                 Smit Chavan
               </h2>
 
-              <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[13px] leading-tight text-[var(--muted)]">
+              <div className="mt-1 flex flex-col items-start gap-y-1 text-[13px] leading-tight text-[var(--muted)] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-1.5 sm:gap-y-0.5">
                 <div className="relative min-h-[16px]">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span
@@ -214,7 +216,7 @@ export function ProfileIdentity() {
                   </AnimatePresence>
                 </div>
 
-                <span className="text-[var(--soft)]" aria-hidden="true">
+                <span className="hidden text-[var(--soft)] sm:inline" aria-hidden="true">
                   &middot;
                 </span>
 
@@ -225,7 +227,7 @@ export function ProfileIdentity() {
               </div>
             </div>
 
-            <div className="flex flex-nowrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex shrink-0 items-center gap-1.5 rounded-[6px] border border-[var(--edge)] bg-[var(--card)] px-2 py-0.5">
                 <span className="live-dot" aria-hidden="true" />
                 <span className="font-mono-tech text-[10px] whitespace-nowrap text-[var(--muted)]">
@@ -294,7 +296,7 @@ export function ProfileIdentity() {
           </div>
 
           {/* Compact Thought Box */}
-          <div className="rounded-[7px] border border-[var(--line-2)] bg-[var(--card)] px-2.5 py-1.5 sm:px-3 sm:py-1.5">
+          <div className="col-span-2 rounded-[7px] border border-[var(--line-2)] bg-[var(--card)] px-2.5 py-1.5 sm:col-span-1 sm:col-start-2 sm:self-start sm:px-3 sm:py-1.5">
             <div className="min-h-[21px]">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.p

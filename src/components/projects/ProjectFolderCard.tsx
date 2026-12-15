@@ -84,7 +84,7 @@ export function ProjectFolderCard({ project }: ProjectFolderCardProps) {
                 <ProjectBadgeIcon slug={project.slug} />
               </div>
               <div className="min-w-0">
-                <h3 className="truncate font-serif-editorial text-[19px] leading-[1.15] font-normal text-[var(--fg)]">
+                <h3 className="font-serif-editorial text-[19px] leading-[1.15] font-normal text-pretty text-[var(--fg)] sm:truncate">
                   <Link
                     href={`/projects/${project.slug}`}
                     className="transition-opacity hover:opacity-75"

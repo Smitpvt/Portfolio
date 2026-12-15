@@ -3,10 +3,15 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowUpRight, Award, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { certifications } from "@/data/certifications";
 
-export function CertificationsFolder3D() {
+interface CertificationsFolder3DProps {
+  /** "folder": animated 3D folder (desktop sidebar). "compact": small pill button (phones). */
+  variant?: "folder" | "compact";
+}
+
+export function CertificationsFolder3D({ variant = "folder" }: CertificationsFolder3DProps) {
   const prefersReducedMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -59,6 +64,22 @@ export function CertificationsFolder3D() {
 
   return (
     <>
+      {variant === "compact" ? (
+        <button
+          ref={triggerRef}
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-label={`Open My Certifications (${certifications.length} certificates)`}
+          className="pill !px-3 !py-1.5 !text-[12.5px]"
+        >
+          <Award className="h-3.5 w-3.5 text-[var(--muted)]" aria-hidden="true" />
+          <span>My certifications</span>
+          <span className="font-mono-tech text-[10.5px] text-[var(--muted)]">
+            {String(certifications.length).padStart(2, "0")}
+          </span>
+          <ArrowUpRight className="h-3 w-3 text-[var(--soft)]" aria-hidden="true" />
+        </button>
+      ) : (
       <div className="flex flex-col items-center justify-center">
         {/* Interactive 3D Floating Blue Folder Trigger */}
         <button
@@ -217,6 +238,7 @@ export function CertificationsFolder3D() {
           </div>
         </button>
       </div>
+      )}
 
       {/* Clean White Certifications Modal */}
       <AnimatePresence>

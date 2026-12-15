@@ -29,7 +29,11 @@ export function About() {
           <Reveal delay={0.06}>
             <div className="mt-4 max-w-[72ch] space-y-3 text-[14.5px] leading-[1.65] text-[var(--fg-2)]">
               {ABOUT_PARAGRAPHS.map((paragraph, index) => (
-                <p key={index} className="text-pretty">
+                // Phones get the first two paragraphs; the rest from sm up
+                <p
+                  key={index}
+                  className={index >= 2 ? "hidden text-pretty sm:block" : "text-pretty"}
+                >
                   {paragraph}
                 </p>
               ))}
@@ -71,7 +75,7 @@ export function About() {
                     Mumbai, Maharashtra, India
                   </p>
                 </div>
-                <div>
+                <div className="hidden sm:block">
                   <p className="font-mono-tech text-[10.5px] tracking-[0.14em] text-[var(--soft)] uppercase">
                     CURRENTLY INTERESTED IN
                   </p>
@@ -84,9 +88,9 @@ export function About() {
             </div>
           </Reveal>
 
-          {/* Mobile / <1280px Certifications Folder (desktop uses Left Sidebar) */}
-          <div className="mt-8 flex justify-center border-t border-dashed border-[var(--line)] pt-8 xl:hidden">
-            <CertificationsFolder3D />
+          {/* <1280px: small certifications button (desktop uses the folder in the left sidebar) */}
+          <div className="mt-5 xl:hidden">
+            <CertificationsFolder3D variant="compact" />
           </div>
         </div>
       </section>

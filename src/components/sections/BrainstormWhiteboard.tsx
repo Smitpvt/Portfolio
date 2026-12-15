@@ -303,6 +303,22 @@ export function BrainstormWhiteboard() {
   const prefersReducedMotion = useReducedMotion();
   const boardRef = useRef<HTMLDivElement>(null);
 
+  // Phones: render the 640×380 canvas at full size and scale it down as one
+  // picture, so text and drawings keep their proportions instead of bunching up.
+  const [fitScale, setFitScale] = useState<number | null>(null);
+  useEffect(() => {
+    const board = boardRef.current;
+    if (!board || typeof ResizeObserver === "undefined") return;
+    const update = () => {
+      const width = board.clientWidth;
+      setFitScale(width > 0 && width < 560 ? width / 640 : null);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(board);
+    return () => observer.disconnect();
+  }, []);
+
   // Timeline playback state
   const [stepIndex, setStepIndex] = useState(
     prefersReducedMotion ? WHITEBOARD_STEPS.length : 0,
@@ -461,6 +477,7 @@ export function BrainstormWhiteboard() {
       aria-label="Self-writing brainstorming whiteboard"
       className="relative h-[370px] w-full overflow-hidden rounded-[12px] border border-[var(--edge)] bg-[#FCFBF7] shadow-[0_6px_24px_rgba(0,0,0,0.04)] dark:bg-[#E9E6DD] dark:brightness-[0.97] select-none sm:h-[395px]"
       style={{
+        ...(fitScale ? { height: Math.round(380 * fitScale) } : null),
         backgroundImage:
           "radial-gradient(rgba(120, 113, 108, 0.16) 1px, transparent 1px)",
         backgroundSize: "18px 18px",
@@ -481,13 +498,23 @@ export function BrainstormWhiteboard() {
         </span>
       </div>
 
-      {/* Baseline Completed Corner Note (already on board on arrival) */}
-      <div className="pointer-events-none absolute top-8 left-12 -rotate-[1deg] font-hand text-[11px] text-zinc-500">
-        React + Next.js foundation ✓
-      </div>
+      {/* Baseline Completed Corner Note (already on board on arrival); hidden on the
+          scaled-down phone board, where it would overlap the first drawing */}
+      {!fitScale && (
+        <div className="pointer-events-none absolute top-8 left-12 -rotate-[1deg] font-hand text-[11px] text-zinc-500">
+          React + Next.js foundation ✓
+        </div>
+      )}
 
       {/* Scalable Board Canvas */}
-      <div className="relative h-full w-full">
+      <div
+        className="relative h-full w-full"
+        style={
+          fitScale
+            ? { width: 640, height: 380, transform: `scale(${fitScale})`, transformOrigin: "0 0" }
+            : undefined
+        }
+      >
         {/* SVG Layer: Animated Strokes & Hand-Drawn Diagrams */}
         <svg
           viewBox="0 0 640 380"

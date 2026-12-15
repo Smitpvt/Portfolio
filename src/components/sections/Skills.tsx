@@ -136,10 +136,10 @@ export function Skills() {
         <div className="sec-body">
           {/* Fixed-height Typewriter Intro */}
           <Reveal>
-            <div className="mb-5 flex min-h-[3rem] items-center sm:min-h-[1.75rem]">
+            <div className="mb-3 flex min-h-[2.6rem] items-center sm:mb-5 sm:min-h-[1.75rem]">
               <p
                 aria-live="polite"
-                className="text-left text-[15.5px] leading-snug font-semibold tracking-[-0.01em] text-[var(--fg)] sm:text-[17px]"
+                className="text-left text-[14.5px] leading-snug font-semibold tracking-[-0.01em] text-[var(--fg)] sm:text-[17px]"
               >
                 {prefersReducedMotion ? (
                   renderTypedPhrase(
@@ -164,15 +164,15 @@ export function Skills() {
             <div
               role="tablist"
               aria-label="Filter technologies by category"
-              className="mb-6 border-b border-dashed border-[var(--line)] pb-5"
+              className="mb-4 border-b border-dashed border-[var(--line)] pb-4 sm:mb-6 sm:pb-5"
             >
-              <div className="flex flex-wrap gap-2 sm:grid sm:grid-cols-4 sm:gap-2">
+              <div className="no-scrollbar -mx-[var(--pad)] flex gap-1.5 overflow-x-auto px-[var(--pad)] sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-2 sm:overflow-visible sm:px-0">
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeFilter === "all"}
                   onClick={() => setActiveFilter("all")}
-                  className={`inline-flex items-center justify-center rounded-lg border px-3 py-2 text-center text-[12.5px] transition-colors duration-200 ${
+                  className={`inline-flex shrink-0 items-center justify-center rounded-lg border px-3 py-1.5 text-center text-[12.5px] whitespace-nowrap transition-colors duration-200 sm:py-2 ${
                     activeFilter === "all"
                       ? "border-[var(--fg)] bg-[var(--fg)] font-medium text-[var(--bg)]"
                       : "border-[var(--edge)] bg-transparent text-[var(--fg-2)] hover:border-[var(--line-2)] hover:bg-[var(--card)]/70 hover:text-[var(--fg)]"
@@ -190,7 +190,7 @@ export function Skills() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveFilter(cat.id)}
-                      className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-center text-[12.5px] transition-colors duration-200 ${
+                      className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-center text-[12.5px] whitespace-nowrap transition-colors duration-200 sm:py-2 ${
                         isActive
                           ? "border-[var(--fg)] bg-[var(--fg)] font-medium text-[var(--bg)]"
                           : "border-[var(--edge)] bg-transparent text-[var(--fg-2)] hover:border-[var(--line-2)] hover:bg-[var(--card)]/70 hover:text-[var(--fg)]"
@@ -220,12 +220,12 @@ export function Skills() {
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
               transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap items-center justify-start gap-2.5"
+              className="flex flex-wrap items-center justify-start gap-1.5 sm:gap-2.5"
             >
               {visibleItems.map((item) => (
                 <span
                   key={`${item.categoryId}-${item.name}`}
-                  className="group/chip inline-flex h-8 items-center gap-2 rounded-lg border border-[var(--edge)] bg-[var(--card)]/80 px-3 text-[13px] font-medium text-[var(--fg-2)] transition-colors duration-150 hover:border-[var(--line-2)] hover:bg-[var(--card)] hover:text-[var(--fg)]"
+                  className="group/chip inline-flex h-7 items-center gap-1.5 rounded-md border border-[var(--edge)] bg-[var(--card)]/80 px-2 text-[12px] font-medium sm:h-8 sm:gap-2 sm:rounded-lg sm:px-3 sm:text-[13px] text-[var(--fg-2)] transition-colors duration-150 hover:border-[var(--line-2)] hover:bg-[var(--card)] hover:text-[var(--fg)]"
                 >
                   <TechIcon name={item.name} />
                   <span>{item.name}</span>

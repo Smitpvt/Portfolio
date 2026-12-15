@@ -29,7 +29,7 @@ export function Interests() {
 
         <div className="sec-body">
           <Reveal>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {personalInterests.map((interest) => {
                 const isHovered = hoveredInterest === interest;
                 const note = INTEREST_NOTES[interest];
@@ -45,9 +45,9 @@ export function Interests() {
                       type="button"
                       onFocus={() => setHoveredInterest(interest)}
                       onBlur={() => setHoveredInterest(null)}
-                      className="flex w-full items-center justify-center rounded-lg border border-[var(--edge)] bg-[var(--card)]/70 px-3 py-2 text-center text-[12.5px] font-medium text-[var(--fg-2)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--line-2)] hover:bg-[var(--fg)] hover:text-[var(--bg)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)] focus-visible:border-[var(--fg)] focus-visible:bg-[var(--fg)] focus-visible:text-[var(--bg)]"
+                      className="flex h-full min-h-[40px] w-full items-center justify-center rounded-lg border border-[var(--edge)] bg-[var(--card)]/70 px-2.5 py-2 text-center sm:min-h-0 sm:px-3 text-[12.5px] font-medium text-[var(--fg-2)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--line-2)] hover:bg-[var(--fg)] hover:text-[var(--bg)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)] focus-visible:border-[var(--fg)] focus-visible:bg-[var(--fg)] focus-visible:text-[var(--bg)]"
                     >
-                      <span className="truncate">{interest}</span>
+                      <span className="leading-tight text-balance sm:truncate">{interest}</span>
                     </button>
 
                     <AnimatePresence>
