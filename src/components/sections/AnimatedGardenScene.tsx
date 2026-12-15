@@ -11,7 +11,8 @@ export function AnimatedGardenScene() {
         muted
         playsInline
         preload="auto"
-        className="block h-auto w-full"
+        // Phones: a little taller than the 4:1 source (sides cropped, Naruto stays centered)
+        className="block h-[128px] w-full object-cover object-center sm:h-auto"
       />
     </section>
   );

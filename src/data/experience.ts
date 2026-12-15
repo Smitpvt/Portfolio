@@ -3,7 +3,8 @@ export interface ExperienceItem {
   period: string;
   location: string;
   summary: string;
-  responsibilities: string[];
+  /** Shown as two compact tag groups */
+  responsibilityGroups: { title: string; items: string[] }[];
 }
 
 export interface EducationInfo {
@@ -22,17 +23,22 @@ export const experienceList: ExperienceItem[] = [
     location: "Mumbai, India",
     summary:
       "Working independently and collaboratively on client projects involving business websites and web applications.",
-    responsibilities: [
-      "Frontend development",
-      "Backend API development",
-      "Database integration",
-      "Admin dashboards",
-      "Application functionality",
-      "Email integration",
-      "PDF generation",
-      "Deployment",
-      "Client communication",
-      "Requirements analysis",
+    responsibilityGroups: [
+      {
+        title: "What I build",
+        items: [
+          "Frontend development",
+          "Backend API development",
+          "Database integration",
+          "Admin dashboards",
+          "Application functionality",
+          "Email integration",
+        ],
+      },
+      {
+        title: "How I work",
+        items: ["Requirements analysis", "Client communication", "Deployment"],
+      },
     ],
   },
 ];

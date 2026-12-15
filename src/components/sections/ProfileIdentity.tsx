@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Github, Instagram, Linkedin, MapPin, Moon, Sun, Twitter } from "lucide-react";
+import { Github, Instagram, Linkedin, MapPin, Moon, Sun, Twitter } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/utils";
 
 interface IdentitySlide {
@@ -72,7 +72,7 @@ export function ProfileIdentity() {
   // Auto-rotate every 7 seconds, paused while interacting
   useEffect(() => {
     if (prefersReducedMotion || isPaused) return;
-    const timer = setInterval(nextSlide, 7000);
+    const timer = setInterval(nextSlide, 5000);
     return () => clearInterval(timer);
   }, [prefersReducedMotion, isPaused, nextSlide]);
 
@@ -316,26 +316,17 @@ export function ProfileIdentity() {
               </AnimatePresence>
             </div>
 
-            <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[var(--line)] pt-1">
-              <p
-                aria-live="polite"
-                className="font-mono-tech text-[10px] text-[var(--muted)]"
-              >
-                {/* Only show the counter once it has a real number; never expose setup/errors to visitors */}
-                {visitorStatus === "ready" &&
-                  displayCount !== null &&
-                  `You're visitor #${displayCount.toLocaleString()}`}
-              </p>
-
-              <button
-                type="button"
-                onClick={nextSlide}
-                className="group inline-flex items-center gap-1 rounded-[5px] border border-[var(--edge)] bg-[var(--bg)] px-1.5 py-0.5 font-mono-tech text-[10px] text-[var(--fg-2)] transition-colors hover:border-[var(--line-2)] hover:bg-[var(--hover)] hover:text-[var(--fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fg)] active:scale-[0.98]"
-              >
-                <span>Another thought</span>
-                <ArrowUpRight className="h-2.5 w-2.5 text-[var(--muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--fg)]" />
-              </button>
-            </div>
+            {/* Thoughts rotate on their own (paused on hover); only the visitor count sits below */}
+            {visitorStatus === "ready" && displayCount !== null && (
+              <div className="mt-1 border-t border-dashed border-[var(--line)] pt-1">
+                <p
+                  aria-live="polite"
+                  className="font-mono-tech text-[10px] text-[var(--muted)]"
+                >
+                  You&apos;re visitor #{displayCount.toLocaleString()}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>
