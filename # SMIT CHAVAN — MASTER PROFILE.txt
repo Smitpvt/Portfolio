@@ -1,0 +1,321 @@
+# SMIT CHAVAN — MASTER PROFILE
+
+## 1. Personal & Professional Overview
+
+**Name:** Smit Chavan  
+**Location:** Mumbai, Maharashtra, India  
+**Education:** Bachelor of Engineering in Computer Science Engineering (Artificial Intelligence & Machine Learning)  
+**College:** VIVA Institute of Technology, Virar  
+**Graduation Year:** 2026  
+**CGPI:** 7.62
+
+I am a Computer Science Engineering graduate specializing in AI & ML, with a strong interest in full-stack software development, application engineering, AI integration, and building practical digital products.
+
+I work as a freelance developer, building websites and web applications for businesses and clients. I enjoy taking projects from initial requirements and UI development through backend implementation, database integration, and deployment.
+
+My long-term goal is to grow as a software engineer while building independent products and exploring entrepreneurship.
+
+## 2. Technical Skills
+
+**Programming Languages**
+- C
+- C++
+- Java
+- Python
+- JavaScript
+- SQL
+
+**Frontend Development**
+- HTML5
+- CSS3
+- React.js
+- Tailwind CSS
+- Bootstrap
+- Framer Motion
+
+**Backend Development**
+- Node.js
+- Express.js
+- REST APIs
+- Socket.IO
+- Authentication and authorization
+- CRUD operations
+
+**Databases & ORM**
+- MongoDB
+- MySQL
+- PostgreSQL
+- Supabase
+- Prisma ORM
+
+**Development Tools & Platforms**
+- Git and GitHub
+- Postman
+- Figma
+- Linux
+- Vercel
+- Render
+- Docker
+- n8n
+
+**Additional Areas of Interest**
+- Artificial Intelligence and Machine Learning
+- Large Language Models (LLMs)
+- Generative AI
+- AI-powered applications
+- Workflow automation
+- Cloud computing
+- AWS and Azure
+
+## 3. Professional Experience
+
+### Freelance Full Stack Developer
+**May 2026 – Present | Mumbai, India**
+
+Working independently and collaboratively on client projects involving website development and business-focused web applications.
+
+Key responsibilities and experience:
+- Developing responsive websites using React and modern frontend technologies.
+- Building backend services and REST APIs using Node.js and Express.
+- Integrating databases and managing application data.
+- Developing admin dashboards and management systems.
+- Implementing business-specific functionality.
+- Integrating email services and document generation.
+- Deploying applications using modern hosting platforms.
+- Understanding client requirements and translating them into functional software.
+
+I have contributed to three client projects across different business domains.
+
+## 4. Featured Projects
+
+### Project 1: Renuka Tours & Travels
+
+**Live Website:** https://renukatourandtravels.com/
+
+**Project Type:** Travel and tourism business website.
+
+**Technology Stack:**
+- React.js
+- Tailwind CSS
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Cloudinary
+
+**Project Overview:**
+
+A business website for a travel and transportation company established in 2002.
+
+The platform presents the company's travel services, tour packages, fleet, and customer information.
+
+**Key Features:**
+- Responsive business website.
+- Tour package management.
+- Fleet management.
+- Testimonials management.
+- Customer inquiry management.
+- Admin dashboard.
+- Backend APIs and database integration.
+
+The company operates a fleet of approximately 15 vehicles, including cars, mini buses, and buses.
+
+### Project 2: Mhatre Traders
+
+**Live Website:** https://mhatretraders.com/
+
+**Project Type:** Building materials supplier website.
+
+**Location:** Chaul, Alibaug, Maharashtra.
+
+**Technology Stack:**
+- React.js
+- Tailwind CSS
+- Node.js
+- Express.js
+- PostgreSQL
+- Supabase
+- Prisma ORM
+
+**Project Overview:**
+
+A business website designed for a building materials supplier, with functionality to manage customer inquiries and business operations.
+
+**Key Features:**
+- Responsive business website.
+- Enquiry management system.
+- Admin functionality.
+- Billing and inventory logic.
+- PDF invoice generation.
+- Email integration for sending invoices.
+- Database-backed enquiry tracking.
+
+Enquiry statuses include NEW, CONTACTED, and COMPLETED.
+
+I contributed to billing, inventory, and invoice functionality. SMTP invoice emailing was implemented collaboratively with Saniya Burande.
+
+### Project 3: Natyasastra Gurukulam
+
+**Live Website:** https://natyasastragurukulam.org/
+
+**Project Type:** Educational and institutional website.
+
+**Technology Stack:**
+- React.js
+- Tailwind CSS
+- Framer Motion
+- Lucide Icons
+
+**Project Overview:**
+
+A website designed to establish a professional digital presence for an institution focused on traditional performing arts and learning.
+
+**Key Contributions:**
+- Frontend development.
+- Responsive layouts.
+- Component-based architecture.
+- Animation and interaction implementation.
+- Typography and visual design.
+- Emblem integration.
+- SEO-related structured data using JSON-LD.
+
+My primary contribution was frontend development.
+
+### Project 4: Sampann Resort & Restaurant
+
+**Live Website:** https://sampnna.vercel.app/
+
+**Project Type:** Hospitality, restaurant and resort website.
+
+**Location:** Chaul, Alibaug, Maharashtra.
+
+**Project Overview:**
+
+A digital platform for Sampann Resort & Restaurant, showcasing its dining experience, food offerings, hospitality, and ambience.
+
+The website focuses on presenting the brand through visual storytelling, food photography, restaurant information, and an interactive experience.
+
+**Key Features:**
+- Restaurant and resort introduction.
+- Food and menu showcase.
+- Categorized menu presentation.
+- Food photography and gallery.
+- Restaurant ambience and interior showcase.
+- Guest testimonials.
+- Google review integration.
+- Table reservation request interface.
+- Contact and location information.
+- Responsive website experience.
+
+**Design Direction:**
+- Inspired by the brand's hospitality identity.
+- Terracotta and turquoise color palette.
+- Editorial-style presentation.
+- Rich food and interior photography.
+- A balance between contemporary design and regional character.
+
+**Project Development Context:**
+
+The project involved working with a substantial image collection of approximately 150 images, including 92 food-related image files.
+
+The content and presentation were developed around Sampann's identity and its combination of Maharashtrian, Konkani, Indian, Tandoor, Oriental, and Continental food offerings.
+
+The website is deployed on Vercel.
+
+## 5. Technical Interests & Learning Direction
+
+I am particularly interested in expanding my skills in:
+
+- Advanced React development.
+- Full-stack application architecture.
+- Backend engineering.
+- Mobile application development.
+- AI-powered software applications.
+- LLM integrations and AI APIs.
+- Cloud infrastructure and deployment.
+- Docker and containerization.
+- Automation using n8n.
+- Scalable database design.
+- System design.
+
+I am also interested in developing cross-platform mobile applications for Android and iOS.
+
+I prefer learning technologies through practical implementation and real projects.
+
+## 6. Professional Goals
+
+My primary career interests are:
+
+- Full Stack Developer
+- Software Engineer
+- React Developer
+- Backend Developer
+- Application Developer
+- AI Application Developer
+
+I am interested in opportunities across Mumbai, Thane, Navi Mumbai, Pune, and remote positions.
+
+I want to develop strong software engineering fundamentals, gain experience working on production applications, and become capable of designing and building complete software products independently.
+
+## 7. Entrepreneurship & Product Development
+
+Alongside my freelance development work, I am interested in creating independent digital products and exploring business opportunities.
+
+Areas of interest include:
+
+- SaaS applications.
+- Hospitality technology.
+- Online booking platforms.
+- Business management software.
+- AI-powered tools.
+- Workflow automation.
+- Digital platforms for small businesses.
+- Lead generation and business websites.
+
+I am particularly interested in understanding how technology can solve operational problems for traditional businesses.
+
+I want to develop products that have practical value, real users, and sustainable business models.
+
+## 8. Tools & Working Environment
+
+My development workflow includes:
+
+- VS Code.
+- Claude Code.
+- Claude Pro.
+- Antigravity.
+- ChatGPT.
+- GitHub.
+- Postman.
+- Docker Desktop.
+- Vercel.
+- Render.
+- n8n.
+
+I use AI coding assistants as part of my development workflow for research, debugging, implementation, architecture discussions, and improving development productivity.
+
+## 9. Personal Interests
+
+My broader interests include:
+
+- Software engineering.
+- Artificial intelligence.
+- Entrepreneurship.
+- Building digital products.
+- Technology and innovation.
+- Fitness and strength training.
+- Cricket and sports.
+- Creative design and digital experiences.
+
+---
+
+## Professional Summary
+
+I am a Computer Science Engineering graduate specializing in AI & ML and a freelance Full Stack Developer with practical experience building websites and business-oriented web applications.
+
+My technical experience includes React.js, JavaScript, Node.js, Express.js, MongoDB, PostgreSQL, Supabase, and modern frontend development tools.
+
+I have contributed to projects in travel and tourism, building materials, education, and hospitality, gaining practical experience in frontend development, backend integration, database management, and business-specific application functionality.
+
+I am interested in software engineering, AI-powered applications, mobile development, and building technology products that solve real-world problems.
+
+**My direction:** Grow as a software engineer, build meaningful products, and combine engineering skills with entrepreneurial thinking.
