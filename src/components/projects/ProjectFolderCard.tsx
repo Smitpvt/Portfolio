@@ -2,13 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Landmark,
-  Package,
-  Plane,
-  UtensilsCrossed,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { TechIcon } from "@/components/sections/ToolkitIcons";
 import type { Project } from "@/data/projects";
@@ -27,21 +21,6 @@ const PREVIEW_TECH_DISPLAY: Record<string, { icon: string; label: string }> = {
   PostgreSQL: { icon: "PostgreSQL", label: "Postgres" },
   Vercel: { icon: "Vercel", label: "Vercel" },
 };
-
-function ProjectBadgeIcon({ slug }: { slug: string }) {
-  switch (slug) {
-    case "renuka-tours-and-travels":
-      return <Plane className="h-3.5 w-3.5" strokeWidth={1.7} />;
-    case "mhatre-traders":
-      return <Package className="h-3.5 w-3.5" strokeWidth={1.7} />;
-    case "natyasastra-gurukulam":
-      return <Landmark className="h-3.5 w-3.5" strokeWidth={1.7} />;
-    case "sampann-resort-and-restaurant":
-      return <UtensilsCrossed className="h-3.5 w-3.5" strokeWidth={1.7} />;
-    default:
-      return <Plane className="h-3.5 w-3.5" strokeWidth={1.7} />;
-  }
-}
 
 export function ProjectFolderCard({ project }: ProjectFolderCardProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -79,23 +58,18 @@ export function ProjectFolderCard({ project }: ProjectFolderCardProps) {
         <div>
           {/* Header Row */}
           <div className="flex items-start justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-[var(--line)] bg-[var(--hover)] text-[var(--fg-2)]">
-                <ProjectBadgeIcon slug={project.slug} />
-              </div>
-              <div className="min-w-0">
-                <h3 className="font-serif-editorial text-[19px] leading-[1.15] font-normal text-pretty text-[var(--fg)] sm:truncate">
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="transition-opacity hover:opacity-75"
-                  >
-                    {project.title}
-                  </Link>
-                </h3>
-                <p className="mt-0.5 truncate text-[11px] text-[var(--muted)]">
-                  {project.industry}
-                </p>
-              </div>
+            <div className="min-w-0">
+              <h3 className="font-serif-editorial text-[19px] leading-[1.15] font-normal text-pretty text-[var(--fg)] sm:truncate">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="transition-opacity hover:opacity-75"
+                >
+                  {project.title}
+                </Link>
+              </h3>
+              <p className="mt-0.5 truncate text-[11px] text-[var(--muted)]">
+                {project.industry}
+              </p>
             </div>
 
             {/* Live site (new tab); the case study is reached via title, image and "View Project" */}
