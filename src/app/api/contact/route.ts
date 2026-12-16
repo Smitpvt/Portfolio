@@ -41,7 +41,11 @@ export async function POST(request: Request) {
     );
   }
 
-  const brevoKey = process.env.BREVO_API_KEY?.trim();
+  const brevoKey = (
+    process.env.BREVO_API_KEY ||
+    process.env.Brevo ||
+    process.env.BREVO
+  )?.trim();
   const resendKey = process.env.RESEND_API_KEY?.trim();
 
   if (!brevoKey && !resendKey) {
