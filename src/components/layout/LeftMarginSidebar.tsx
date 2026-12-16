@@ -1,10 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Mail } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CertificationsFolder3D } from "@/components/sections/CertificationsFolder3D";
 import { SITE_CONFIG } from "@/lib/utils";
+import { anchorAt, useAnchorTops } from "@/lib/useAnchorTops";
+
+// Sections the margin notes sit beside (offsets below are measured from these)
+const ABOUT = "#about";
+const SKILLS = "#skills";
+const WORK = "#work";
+const EXPERIENCE = "#experience";
+const INTERESTS = 'section[aria-label="Personal Interests"]';
+const CONTACT = "#contact";
+const ANCHORS = [ABOUT, SKILLS, WORK, EXPERIENCE, INTERESTS, CONTACT] as const;
+
 
 const BUILDING_LABELS = [
   "CURRENTLY BUILDING",
@@ -156,6 +167,8 @@ export function LeftMarginSidebar() {
   const prefersReducedMotion = useReducedMotion();
   const [labelIndex, setLabelIndex] = useState(0);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const asideRef = useRef<HTMLElement>(null);
+  const tops = useAnchorTops(asideRef, ANCHORS);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -167,6 +180,7 @@ export function LeftMarginSidebar() {
 
   return (
     <aside
+      ref={asideRef}
       aria-label="Left margin annotations and social links"
       className="pointer-events-none absolute top-0 bottom-0 right-[calc(100%+20px)] hidden w-[240px] [overflow-y:clip] xl:block"
     >
@@ -295,7 +309,7 @@ export function LeftMarginSidebar() {
 
       {/* 4. Floating 3D Certifications Folder aligned with lower About / Education transition */}
       <div
-        style={{ top: "1230px" }}
+        style={anchorAt(tops, ABOUT, 460)}
         className="pointer-events-auto absolute left-2"
       >
         <CertificationsFolder3D />
@@ -304,7 +318,7 @@ export function LeftMarginSidebar() {
       {/* 5. Two Handwritten Floating Annotations in left sidebar */}
       <motion.div
         aria-hidden="true"
-        style={{ top: "1785px", rotate: "-2deg" }}
+        style={{ ...anchorAt(tops, SKILLS, 150), rotate: "-2deg" }}
         animate={prefersReducedMotion ? undefined : { y: [0, -3.5, 0] }}
         transition={{
           duration: 4.6,
@@ -318,7 +332,7 @@ export function LeftMarginSidebar() {
 
       <motion.div
         aria-hidden="true"
-        style={{ top: "2100px", rotate: "1.8deg" }}
+        style={{ ...anchorAt(tops, SKILLS, 460), rotate: "1.8deg" }}
         animate={prefersReducedMotion ? undefined : { y: [0, -3.5, 0] }}
         transition={{
           duration: 5.1,
@@ -334,7 +348,7 @@ export function LeftMarginSidebar() {
       {/* 6. Handwritten Archive Note + Hand-Drawn Curved Arrow pointing right */}
       <motion.div
         aria-hidden="true"
-        style={{ top: "2420px", rotate: "-2.2deg" }}
+        style={{ ...anchorAt(tops, WORK, 120), rotate: "-2.2deg" }}
         animate={prefersReducedMotion ? undefined : { y: [0, -4, 0] }}
         transition={{
           duration: 4.9,
@@ -372,7 +386,7 @@ export function LeftMarginSidebar() {
       {/* 7. Handwritten Note aligned alongside Experience */}
       <motion.div
         aria-hidden="true"
-        style={{ top: "3195px", rotate: "-1.5deg" }}
+        style={{ ...anchorAt(tops, EXPERIENCE, 70), rotate: "-1.5deg" }}
         animate={prefersReducedMotion ? undefined : { y: [0, -3.5, 0] }}
         transition={{
           duration: 5.2,
@@ -389,7 +403,7 @@ export function LeftMarginSidebar() {
       {/* 8. Small Handwritten Note near Human Side */}
       <motion.div
         aria-hidden="true"
-        style={{ top: "4200px", rotate: "-1.8deg" }}
+        style={{ ...anchorAt(tops, INTERESTS, 30), rotate: "-1.8deg" }}
         animate={prefersReducedMotion ? undefined : { y: [0, -3, 0] }}
         transition={{
           duration: 4.9,
@@ -405,7 +419,7 @@ export function LeftMarginSidebar() {
       {/* 9. Closing Handwritten Note near Say Hi */}
       <motion.div
         aria-hidden="true"
-        style={{ top: "4560px", rotate: "-2deg" }}
+        style={{ ...anchorAt(tops, CONTACT, 90), rotate: "-2deg" }}
         animate={prefersReducedMotion ? undefined : { y: [0, -3.5, 0] }}
         transition={{
           duration: 5.1,

@@ -1,9 +1,21 @@
 "use client";
 
+import { useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { VisitorThoughtBoard } from "@/components/sections/VisitorThoughtBoard";
 import { SdlcCycleWidget } from "@/components/sidebar/SdlcCycleWidget";
+import { anchorAt, useAnchorTops } from "@/lib/useAnchorTops";
+
+// Sections the margin notes sit beside (offsets below are measured from these)
+const ABOUT = "#about";
+const SKILLS = "#skills";
+const WORK = "#work";
+const EXPERIENCE = "#experience";
+const INTERESTS = 'section[aria-label="Personal Interests"]';
+const CONTACT = "#contact";
+const ANCHORS = [ABOUT, SKILLS, WORK, EXPERIENCE, INTERESTS, CONTACT] as const;
+
 
 const MARGIN_NOTES = [
   {
@@ -16,20 +28,28 @@ const MARGIN_NOTES = [
     top: "390px",
     rotate: "2deg",
   },
+];
+
+// Notes pinned beside a section rather than at a fixed height
+const ANCHORED_NOTES = [
   {
     text: "coffee, code & creative ideas.",
-    top: "1040px",
+    anchor: ABOUT,
+    offset: 300,
     rotate: "-1.5deg",
   },
   {
     text: "currently turning ideas into reality.",
-    top: "1580px",
+    anchor: SKILLS,
+    offset: 130,
     rotate: "1.8deg",
   },
 ];
 
 export function RightMarginSidebar() {
   const prefersReducedMotion = useReducedMotion();
+  const asideRef = useRef<HTMLElement>(null);
+  const tops = useAnchorTops(asideRef, ANCHORS);
 
   const scrollToContact = () => {
     const el = document.getElementById("contact");
@@ -47,6 +67,7 @@ export function RightMarginSidebar() {
 
   return (
     <aside
+      ref={asideRef}
       aria-label="Margin notes and visitor thought board"
       className="pointer-events-none absolute top-0 bottom-0 left-[calc(100%+28px)] hidden w-[224px] [overflow-y:clip] xl:block"
     >
@@ -96,6 +117,27 @@ export function RightMarginSidebar() {
           {note.text}
         </motion.div>
       ))}
+      {ANCHORED_NOTES.map((note, i) => (
+        <motion.div
+          key={note.text}
+          aria-hidden="true"
+          style={{ ...anchorAt(tops, note.anchor, note.offset), rotate: note.rotate }}
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : { y: [0, -3.5, 0] }
+          }
+          transition={{
+            duration: 4.5 + (i + 2) * 0.4,
+            delay: (i + 2) * 0.35,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute left-1 max-w-[185px] font-hand text-[13.5px] leading-snug text-[var(--muted)]"
+        >
+          {note.text}
+        </motion.div>
+      ))}
 
       {/* 3. Interactive Visitor Thought Board */}
       <div
@@ -107,7 +149,7 @@ export function RightMarginSidebar() {
 
       {/* 4. Animated SDLC Cycle aligned near Bootstrap / Socket.IO rows */}
       <div
-        style={{ top: "1820px" }}
+        style={anchorAt(tops, SKILLS, 300)}
         className="pointer-events-auto absolute left-0 w-full"
       >
         <SdlcCycleWidget />
@@ -116,7 +158,7 @@ export function RightMarginSidebar() {
       {/* 5. Handwritten Archive Note + Hand-Drawn Curved Arrow pointing left */}
       <motion.div
         aria-hidden="true"
-        style={{ top: "2790px", rotate: "2deg" }}
+        style={{ ...anchorAt(tops, WORK, 430), rotate: "2deg" }}
         animate={prefersReducedMotion ? undefined : { y: [0, -4, 0] }}
         transition={{
           duration: 5.2,
@@ -154,7 +196,7 @@ export function RightMarginSidebar() {
       {/* 6. Playful Freelance Cross-Out Note aligned near Experience */}
       <motion.div
         aria-hidden="true"
-        style={{ top: "3235px", rotate: "1.5deg" }}
+        style={{ ...anchorAt(tops, EXPERIENCE, 90), rotate: "1.5deg" }}
         animate={prefersReducedMotion ? undefined : { y: [0, -3.5, 0] }}
         transition={{
           duration: 4.8,
@@ -188,7 +230,7 @@ export function RightMarginSidebar() {
       {/* 7. Small Handwritten Note near Human Side */}
       <motion.div
         aria-hidden="true"
-        style={{ top: "4260px", rotate: "2deg" }}
+        style={{ ...anchorAt(tops, INTERESTS, 60), rotate: "2deg" }}
         animate={prefersReducedMotion ? undefined : { y: [0, -3, 0] }}
         transition={{
           duration: 5.1,
@@ -203,7 +245,7 @@ export function RightMarginSidebar() {
 
       {/* 8. Minimal Back to Top + Handwritten Caption near Say Hi */}
       <motion.div
-        style={{ top: "4680px" }}
+        style={anchorAt(tops, CONTACT, 300)}
         animate={prefersReducedMotion ? undefined : { y: [0, -3.5, 0] }}
         transition={{
           duration: 4.8,
