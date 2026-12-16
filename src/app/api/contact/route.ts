@@ -41,25 +41,60 @@ export async function POST(request: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  if (!apiKey) {
+  const brevoKey = process.env.BREVO_API_KEY?.trim();
+  const resendKey = process.env.RESEND_API_KEY?.trim();
+
+  if (!brevoKey && !resendKey) {
     return NextResponse.json(
-      { fallback: true, error: "Email service not configured." },
+      {
+        error:
+          "Email service not configured yet. Add BREVO_API_KEY or RESEND_API_KEY in .env.local.",
+      },
       { status: 503 },
     );
   }
 
   const toEmail =
     process.env.CONTACT_TO_EMAIL?.trim() || SITE_CONFIG.emailPlaceholder;
-  const fromEmail =
-    process.env.CONTACT_FROM_EMAIL?.trim() ||
-    "Portfolio Contact <onboarding@resend.dev>";
+  const textContent = `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}`;
 
   try {
+    if (brevoKey) {
+      const senderEmail = process.env.CONTACT_FROM_EMAIL?.trim() || toEmail;
+      const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: {
+          "api-key": brevoKey,
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          sender: { name: "Portfolio Contact", email: senderEmail },
+          to: [{ email: toEmail }],
+          replyTo: { email, name },
+          subject: `[Portfolio] ${subject}`,
+          textContent,
+        }),
+      });
+
+      if (!res.ok) {
+        return NextResponse.json(
+          { error: "Failed to deliver message via Brevo." },
+          { status: 502 },
+        );
+      }
+
+      return NextResponse.json({ sent: true });
+    }
+
+    const fromEmail =
+      process.env.CONTACT_FROM_EMAIL?.trim() ||
+      "Portfolio Contact <onboarding@resend.dev>";
+
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${apiKey}`,
+        Authorization: `Bearer ${resendKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -67,13 +102,13 @@ export async function POST(request: Request) {
         to: [toEmail],
         reply_to: email,
         subject: `[Portfolio] ${subject}`,
-        text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}`,
+        text: textContent,
       }),
     });
 
     if (!res.ok) {
       return NextResponse.json(
-        { fallback: true, error: "Failed to deliver message." },
+        { error: "Failed to deliver message." },
         { status: 502 },
       );
     }
@@ -81,7 +116,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ sent: true });
   } catch {
     return NextResponse.json(
-      { fallback: true, error: "Email service unavailable." },
+      { error: "Email service unavailable." },
       { status: 500 },
     );
   }

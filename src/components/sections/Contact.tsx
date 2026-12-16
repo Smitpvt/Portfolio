@@ -12,7 +12,7 @@ interface FormState {
   message: string;
 }
 
-type SendStatus = "idle" | "sending" | "sent" | "mailto" | "error";
+type SendStatus = "idle" | "sending" | "sent" | "error";
 
 interface FormErrors {
   name?: string;
@@ -60,14 +60,6 @@ export function Contact() {
     return nextErrors;
   };
 
-  const openMailtoFallback = () => {
-    const mailtoSubject = encodeURIComponent(form.subject.trim());
-    const mailtoBody = encodeURIComponent(
-      `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`,
-    );
-    window.location.href = `mailto:${SITE_CONFIG.emailPlaceholder}?subject=${mailtoSubject}&body=${mailtoBody}`;
-  };
-
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
@@ -91,7 +83,6 @@ export function Contact() {
       });
       const data = (await res.json().catch(() => ({}))) as {
         error?: string;
-        fallback?: boolean;
       };
 
       if (res.ok) {
@@ -100,18 +91,13 @@ export function Contact() {
         return;
       }
 
-      // Sending isn't set up (or the provider failed): hand off to the mail app
-      if (data.fallback) {
-        setStatus("mailto");
-        openMailtoFallback();
-        return;
-      }
-
       setStatus("error");
-      setStatusMessage(data.error || "Something went wrong. Please email me directly.");
+      setStatusMessage(
+        data.error || "Could not send message. Please try again later.",
+      );
     } catch {
       setStatus("error");
-      setStatusMessage("Network error. Please try again or email me directly.");
+      setStatusMessage("Network error. Please try again later.");
     }
   };
 
@@ -348,15 +334,6 @@ export function Contact() {
                     <p className="mt-3 inline-flex items-center gap-1.5 rounded-[7px] border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-xs text-[var(--fg-2)]">
                       <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                       Sent! Thanks for reaching out, I&apos;ll get back to you soon.
-                    </p>
-                  )}
-                  {status === "mailto" && (
-                    <p className="mt-3 rounded-[7px] border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-xs text-[var(--fg-2)]">
-                      Opening your email app. If nothing happens, write to{" "}
-                      <span className="font-medium text-[var(--fg)]">
-                        {SITE_CONFIG.emailPlaceholder}
-                      </span>
-                      .
                     </p>
                   )}
                   {status === "error" && (
