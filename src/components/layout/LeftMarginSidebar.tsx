@@ -12,9 +12,18 @@ const ABOUT = "#about";
 const SKILLS = "#skills";
 const WORK = "#work";
 const EXPERIENCE = "#experience";
+const OPEN_SOURCE = "#open-source";
 const INTERESTS = 'section[aria-label="Personal Interests"]';
 const CONTACT = "#contact";
-const ANCHORS = [ABOUT, SKILLS, WORK, EXPERIENCE, INTERESTS, CONTACT] as const;
+const ANCHORS = [
+  ABOUT,
+  SKILLS,
+  WORK,
+  EXPERIENCE,
+  OPEN_SOURCE,
+  INTERESTS,
+  CONTACT,
+] as const;
 
 
 const BUILDING_LABELS = [
@@ -398,6 +407,48 @@ export function LeftMarginSidebar() {
         working from Mumbai,
         <br />
         shipping anywhere.
+      </motion.div>
+
+      {/* 7b. Open Source: handwritten note + dashed arrow pointing at the cards */}
+      <motion.div
+        aria-hidden="true"
+        style={{ ...anchorAt(tops, OPEN_SOURCE, 120), rotate: "-2deg" }}
+        animate={prefersReducedMotion ? undefined : { y: [0, -3.5, 0] }}
+        transition={{
+          duration: 4.7,
+          delay: 0.3,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute left-4 flex max-w-[185px] flex-col items-end font-hand text-[13.5px] leading-snug text-[var(--muted)]"
+      >
+        <p className="text-left">
+          small fixes,
+          <br />
+          real merges.
+        </p>
+        <svg
+          width="76"
+          height="28"
+          viewBox="0 0 76 28"
+          fill="none"
+          className="mt-1 mr-1 text-[var(--muted)]"
+        >
+          <path
+            d="M 6 6 C 28 3, 50 9, 68 21"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeDasharray="3 2"
+          />
+          <path
+            d="M 62 22.5 L 69.5 22 L 66.5 15"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </motion.div>
 
       {/* 8. Small Handwritten Note near Human Side */}

@@ -24,7 +24,7 @@ export function Interests() {
       <section aria-label="Personal Interests" className="sec">
         <header className="sec-head wide-line">
           <h2>human side</h2>
-          <span className="sec-meta">off the keyboard</span>
+          <span className="sec-meta">07 / off the keyboard</span>
         </header>
 
         <div className="sec-body">

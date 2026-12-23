@@ -130,7 +130,7 @@ export function Skills() {
       <section id="skills" className="sec">
         <header className="sec-head wide-line">
           <h2>What I Build With</h2>
-          <span className="sec-meta">technologies</span>
+          <span className="sec-meta">02 / technologies</span>
         </header>
 
         <div className="sec-body">

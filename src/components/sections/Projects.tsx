@@ -8,7 +8,7 @@ export function Projects() {
       <section id="work" className="sec">
         <header className="sec-head wide-line">
           <h2>The Build Archive</h2>
-          <span className="sec-meta">03 / 04 projects</span>
+          <span className="sec-meta">03 / projects</span>
         </header>
 
         <div className="sec-body">

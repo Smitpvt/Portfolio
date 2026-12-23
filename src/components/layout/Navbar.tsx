@@ -11,6 +11,7 @@ const navItems = [
   { label: "what i build with", href: "/#skills", id: "skills" },
   { label: "work", href: "/#work", id: "work" },
   { label: "experience", href: "/#experience", id: "experience" },
+  { label: "open source", href: "/#open-source", id: "open-source" },
   { label: "contact", href: "/#contact", id: "contact" },
 ];
 
@@ -137,7 +138,9 @@ export function Navbar() {
               onClick={(e) => navigateToSection(e, item.id)}
               className={cn(
                 "rounded-[8px] px-2 py-1.5 text-[13px] whitespace-nowrap transition-colors duration-150 sm:px-2.5 sm:text-[14px]",
+                // Phones keep the four core links; these two show from tablet width up
                 item.id === "skills" && "hidden sm:inline-block",
+                item.id === "open-source" && "hidden md:inline-block",
                 isActive
                   ? "bg-[var(--hover)] text-[var(--fg)]"
                   : "text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--fg)]"

@@ -107,7 +107,7 @@ export function Contact() {
       <section id="contact" className="sec">
         <header className="sec-head wide-line">
           <h2>say hi</h2>
-          <span className="sec-meta">06 / get in touch</span>
+          <span className="sec-meta">08 / get in touch</span>
         </header>
 
         <div className="sec-body">

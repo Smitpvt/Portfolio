@@ -173,7 +173,8 @@ export function SdlcCycleWidget() {
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
           <span className="-rotate-[1.5deg] font-hand text-[9.5px] tracking-[0.12em] text-[var(--muted)] uppercase">
             SDLC
-          </span>
+          </span>{" "}
+          {/* space keeps screen readers from reading "SDLCPlanning" */}
           <span className="mt-0.5 -rotate-[1deg] font-hand text-[12.5px] font-semibold tracking-[0.01em] text-[var(--fg)]">
             {current.label}
           </span>

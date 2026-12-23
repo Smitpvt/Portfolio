@@ -12,9 +12,18 @@ const ABOUT = "#about";
 const SKILLS = "#skills";
 const WORK = "#work";
 const EXPERIENCE = "#experience";
+const OPEN_SOURCE = "#open-source";
 const INTERESTS = 'section[aria-label="Personal Interests"]';
 const CONTACT = "#contact";
-const ANCHORS = [ABOUT, SKILLS, WORK, EXPERIENCE, INTERESTS, CONTACT] as const;
+const ANCHORS = [
+  ABOUT,
+  SKILLS,
+  WORK,
+  EXPERIENCE,
+  OPEN_SOURCE,
+  INTERESTS,
+  CONTACT,
+] as const;
 
 
 const MARGIN_NOTES = [
@@ -224,6 +233,55 @@ export function RightMarginSidebar() {
               strokeLinecap="round"
             />
           </svg>
+        </span>
+      </motion.div>
+
+      {/* 6b. Open Source: hand-drawn branch → merge doodle */}
+      <motion.div
+        aria-hidden="true"
+        style={{ ...anchorAt(tops, OPEN_SOURCE, 150), rotate: "1.5deg" }}
+        animate={prefersReducedMotion ? undefined : { y: [0, -3.5, 0] }}
+        transition={{
+          duration: 5,
+          delay: 0.5,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute left-6 flex flex-col items-start gap-1.5 font-hand text-[var(--muted)] select-none"
+      >
+        <svg
+          width="120"
+          height="46"
+          viewBox="0 0 120 46"
+          fill="none"
+          className="text-[var(--muted)]"
+        >
+          {/* main line */}
+          <path
+            d="M 6 34 L 114 34"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          />
+          {/* my branch: out and back in */}
+          <path
+            d="M 22 34 C 30 12, 44 10, 56 10 C 70 10, 82 14, 92 34"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeDasharray="3 2"
+          />
+          <circle cx="6" cy="34" r="2.5" fill="var(--bg)" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="22" cy="34" r="2.5" fill="var(--bg)" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="56" cy="10" r="2.5" fill="var(--bg)" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="92" cy="34" r="3.5" fill="var(--live)" stroke="var(--live)" strokeWidth="1.2" />
+          <circle cx="114" cy="34" r="2.5" fill="var(--bg)" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
+        <span className="-rotate-[1.5deg] text-[13px] leading-snug">
+          fork &rarr; fix &rarr;{" "}
+          <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+            merged ✓
+          </span>
         </span>
       </motion.div>
 

@@ -169,9 +169,9 @@ export const projects: Project[] = [
       "Designed with an editorial presentation and a terracotta-and-turquoise palette that balances contemporary web design with regional character.",
       "The content spans Maharashtrian, Konkani, Indian, Tandoor, Oriental, and Continental offerings, organized around a substantial visual library of approximately 150 images including 92 food-related photographs.",
     ],
-    technologies: ["Next.js", "Tailwind CSS", "Vercel"],
+    technologies: ["Next.js", "Tailwind CSS", "PostgreSQL", "Supabase"],
     contribution:
-      "Frontend presentation, categorized menu showcase, gallery organization, and responsive hospitality experience deployed on Vercel.",
+      "Frontend presentation, categorized menu showcase, gallery organization, and responsive hospitality experience.",
     features: [
       "Restaurant and resort introduction",
       "Categorized food and menu showcase (Maharashtrian, Konkani, Indian, Tandoor, Oriental, Continental)",
@@ -190,7 +190,7 @@ export const projects: Project[] = [
       "Balance between contemporary design and regional character",
     ],
     contextNote:
-      "Worked with an image collection of approximately 150 images, including 92 food-related image files. Deployed on Vercel.",
+      "Worked with an image collection of approximately 150 images, including 92 food-related image files.",
     layoutVariant: "asymmetric-grid",
     visualTheme: {
       bg: "#F3EAE4",

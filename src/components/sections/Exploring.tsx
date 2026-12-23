@@ -8,7 +8,7 @@ export function Exploring() {
       <section id="exploring" className="sec">
         <header className="sec-head wide-line">
           <h2>beyond the stack</h2>
-          <span className="sec-meta">05 / always learning</span>
+          <span className="sec-meta">06 / always learning</span>
         </header>
 
         <div className="sec-body">

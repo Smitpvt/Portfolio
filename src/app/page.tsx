@@ -3,6 +3,7 @@ import { About } from "@/components/sections/About";
 import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
 import { Experience } from "@/components/sections/Experience";
+import { OpenSource } from "@/components/sections/OpenSource";
 import { Exploring } from "@/components/sections/Exploring";
 import { Interests } from "@/components/sections/Interests";
 import { VisitorThoughtBoard } from "@/components/sections/VisitorThoughtBoard";
@@ -18,10 +19,11 @@ export default function HomePage() {
       <Skills />
       <Projects />
       <Experience />
+      <OpenSource />
       <Exploring />
       <Interests />
-      {/* Mobile / <1280px fallback for Visitor Thought Board */}
-      <div className="xl:hidden">
+      {/* Tablet fallback for Visitor Thought Board (hidden on phones; in the right sidebar on xl) */}
+      <div className="hidden sm:block xl:hidden">
         <VisitorThoughtBoard variant="inline" />
       </div>
       <Contact />
