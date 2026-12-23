@@ -121,7 +121,7 @@ const FLOATING_SOCIALS: FloatingSocialItem[] = [
   {
     id: "linkedin",
     name: "LinkedIn",
-    handle: "smit-chavan20",
+    handle: "smit-chavan11",
     href: SITE_CONFIG.linkedinPlaceholder,
     external: true,
     left: "112px",

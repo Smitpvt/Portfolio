@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
   availability: "Open to opportunities & freelance",
   emailPlaceholder: "smitchavan1104@gmail.com",
   githubPlaceholder: "https://github.com/Smitpvt",
-  linkedinPlaceholder: "https://www.linkedin.com/in/smit-chavan20",
+  linkedinPlaceholder: "https://www.linkedin.com/in/smit-chavan11",
   twitterUrl: "https://x.com/Smit_1104",
   instagramUrl: "https://www.instagram.com/smit.1104/",
   resumePath: "/resume.pdf",
